@@ -1,0 +1,35 @@
+classDiagram
+    class Kendaraan {
+      -String platNomor
+      -String merek
+      -String tipe
+      -double tarifPerHari
+      -String status
+    }
+    class Pelanggan {
+      -String nik
+      -String nama
+      -String nomorTelepon
+      -String alamat
+    }
+    class Petugas {
+      -int idPetugas
+      -String username
+      -String passwordHash
+    }
+    class Penyewaan {
+      -int idPenyewaan
+      -Date tanggalSewa
+      -int lamaSewa
+      -double totalBiaya
+    }
+    class Pengembalian {
+      -int idPengembalian
+      -Date tanggalKembali
+      -double denda
+    }
+    Pelanggan "1" --> "0..*" Penyewaan : melakukan
+    Kendaraan "1" --> "0..*" Penyewaan : disewa
+    Petugas "1" --> "0..*" Penyewaan : mencatat
+    Penyewaan "1" --> "0..1" Pengembalian : memiliki
+    Petugas "1" --> "0..*" Pengembalian : mencatat

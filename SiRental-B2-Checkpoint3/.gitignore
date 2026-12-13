@@ -1,0 +1,14 @@
+# Build Maven
+target/
+
+# Kredensial lokal - DILARANG di-commit
+config.properties
+
+# File pribadi NetBeans
+nbproject/private/
+nbactions.xml
+
+# Log dan file OS
+*.log
+.DS_Store
+Thumbs.db

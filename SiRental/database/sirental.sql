@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS pelanggan (
   PRIMARY KEY (nik)
 ) ENGINE=InnoDB;
 
--- Tabel lain dipersiapkan sesuai rancangan dokumen untuk menjaga relasi FK.
+-- Tabel transaksi dan petugas sesuai rancangan SiRental.
 CREATE TABLE IF NOT EXISTS petugas (
   id_petugas INT NOT NULL AUTO_INCREMENT,
   username VARCHAR(50) NOT NULL,
@@ -72,3 +72,9 @@ INSERT INTO pelanggan (nik,nama,nomor_telepon,alamat) VALUES
 ('6371010404040004','Rina Amelia','081234567804','Banjarmasin'),
 ('6371010505050005','Fajar Ramadhan','081234567805','Gambut')
 ON DUPLICATE KEY UPDATE nama=VALUES(nama), nomor_telepon=VALUES(nomor_telepon), alamat=VALUES(alamat);
+
+-- Petugas contoh untuk transaksi demonstrasi (id tetap 1 agar konsisten dengan form).
+INSERT INTO petugas (id_petugas, username, password_hash)
+VALUES (1, 'admin', 'demo-hash')
+ON DUPLICATE KEY UPDATE username=VALUES(username);
+

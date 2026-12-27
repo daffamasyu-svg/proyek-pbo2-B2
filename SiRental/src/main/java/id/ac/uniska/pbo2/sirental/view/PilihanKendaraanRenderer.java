@@ -1,0 +1,3 @@
+package id.ac.uniska.pbo2.sirental.view;
+import id.ac.uniska.pbo2.sirental.model.Kendaraan;import javax.swing.*;import java.awt.*;
+public class PilihanKendaraanRenderer extends DefaultListCellRenderer{public Component getListCellRendererComponent(JList<?>l,Object v,int i,boolean s,boolean f){super.getListCellRendererComponent(l,v,i,s,f);if(v instanceof Kendaraan k)setText(k.platNomor()+" - "+k.merek()+" "+k.tipe()+" (Rp"+String.format("%,.0f",k.tarifPerHari())+"/hari)");return this;}}

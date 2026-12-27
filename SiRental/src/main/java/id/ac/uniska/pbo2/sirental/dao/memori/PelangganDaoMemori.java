@@ -30,7 +30,8 @@ public class PelangganDaoMemori implements PelangganDao {
         if (kata.isEmpty()) return semua();
         return daftar.stream()
                 .filter(p -> p.nik().toLowerCase(Locale.ROOT).contains(kata)
-                        || p.nama().toLowerCase(Locale.ROOT).contains(kata))
+                        || p.nama().toLowerCase(Locale.ROOT).contains(kata)
+                        || p.nomorTelepon().toLowerCase(Locale.ROOT).contains(kata))
                 .sorted(Comparator.comparing(Pelanggan::nama))
                 .toList();
     }
@@ -42,6 +43,7 @@ public class PelangganDaoMemori implements PelangganDao {
 
     @Override
     public void tambah(Pelanggan pelanggan) {
+        validasiNik(pelanggan);
         if (cariNik(pelanggan.nik()) != null) {
             throw new IllegalArgumentException("NIK sudah terdaftar.");
         }
@@ -50,6 +52,7 @@ public class PelangganDaoMemori implements PelangganDao {
 
     @Override
     public void ubah(Pelanggan pelanggan) {
+        validasiNik(pelanggan);
         for (int i = 0; i < daftar.size(); i++) {
             if (daftar.get(i).nik().equals(pelanggan.nik())) {
                 daftar.set(i, pelanggan);
@@ -57,6 +60,14 @@ public class PelangganDaoMemori implements PelangganDao {
             }
         }
         throw new IllegalArgumentException("Data pelanggan tidak ditemukan.");
+    }
+
+
+    private void validasiNik(Pelanggan pelanggan) {
+        if (pelanggan == null || pelanggan.nik() == null
+                || !pelanggan.nik().matches("[0-9]{16}")) {
+            throw new IllegalArgumentException("NIK harus tepat 16 digit angka.");
+        }
     }
 
     @Override

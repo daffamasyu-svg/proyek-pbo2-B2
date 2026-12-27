@@ -12,7 +12,7 @@ public class PelangganDaoJdbc implements PelangganDao {
     private static final String KOLOM="nik, nama, nomor_telepon, alamat";
     private Pelanggan map(ResultSet rs)throws SQLException{return new Pelanggan(rs.getString("nik"),rs.getString("nama"),rs.getString("nomor_telepon"),rs.getString("alamat"));}
     @Override public List<Pelanggan> semua(){return query("SELECT "+KOLOM+" FROM pelanggan ORDER BY nama",null);}
-    @Override public List<Pelanggan> cari(String kata){return query("SELECT "+KOLOM+" FROM pelanggan WHERE nik LIKE ? OR nama LIKE ? ORDER BY nama",ps->{String q="%"+(kata==null?"":kata.trim())+"%";ps.setString(1,q);ps.setString(2,q);});}
+    @Override public List<Pelanggan> cari(String kata){return query("SELECT "+KOLOM+" FROM pelanggan WHERE nik LIKE ? OR nama LIKE ? OR nomor_telepon LIKE ? ORDER BY nama",ps->{String q="%"+(kata==null?"":kata.trim())+"%";ps.setString(1,q);ps.setString(2,q);ps.setString(3,q);});}
     @Override public Pelanggan cariNik(String nik){List<Pelanggan> r=query("SELECT "+KOLOM+" FROM pelanggan WHERE nik=?",ps->ps.setString(1,nik));return r.isEmpty()?null:r.get(0);}
     private List<Pelanggan> query(String sql,Binder b){List<Pelanggan>d=new ArrayList<>();try(Connection c=Database.getConnection();PreparedStatement ps=c.prepareStatement(sql)){if(b!=null)b.bind(ps);try(ResultSet rs=ps.executeQuery()){while(rs.next())d.add(map(rs));}return d;}catch(SQLException e){throw gagal("Gagal membaca data pelanggan",e);}}
     @Override public void tambah(Pelanggan p){JdbcValidasi.pelanggan(p);update("INSERT INTO pelanggan (nik,nama,nomor_telepon,alamat) VALUES (?,?,?,?)",ps->isi(ps,p),"NIK sudah terdaftar atau data pelanggan tidak sesuai.");}

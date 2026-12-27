@@ -1,0 +1,8 @@
+DEKLARASI PENGGUNAAN AI
+
+Dalam pengerjaan Checkpoint 4 proyek SiRental B2, kelompok menggunakan ChatGPT (OpenAI) sebagai alat bantu untuk:
+1. Membantu menelaah ketentuan Modul 14 dan memetakan kebutuhan ke struktur proyek.
+2. Membantu menyusun dan memeriksa kode Java untuk service transaksi, DAO JDBC, laporan, tampilan, dan unit test.
+3. Membantu menyusun dokumentasi implementasi dan rancangan lembar uji kegunaan.
+
+Seluruh kode dan hasil bantuan AI tetap perlu ditinjau, dijalankan, diuji, serta disesuaikan oleh anggota kelompok. Pengujian kegunaan, observasi peserta, penetapan tingkat keparahan temuan, dan pengambilan tangkapan layar dilakukan langsung oleh kelompok; hasilnya tidak boleh diisi berdasarkan keluaran AI.

@@ -1,0 +1,34 @@
+classDiagram
+    class PanelKendaraan {
+      +tampilkanData(List~Kendaraan~)
+      +getKendaraanTerpilih()
+      +tampilkanDialog()
+    }
+    class KendaraanController {
+      -KendaraanDao dao
+      -PanelKendaraan view
+      +muatData()
+    }
+    class KendaraanDao {
+      <<interface>>
+      +semua()
+      +cari(String)
+      +cariPlatNomor(String)
+      +tambah(Kendaraan)
+      +ubah(Kendaraan)
+      +hapus(String)
+    }
+    class KendaraanDaoMemori {
+      -List~Kendaraan~ daftar
+    }
+    class Kendaraan {
+      -String platNomor
+      -String merek
+      -String tipe
+      -double tarifPerHari
+      -String status
+    }
+    PanelKendaraan ..> KendaraanController : aksi pengguna
+    KendaraanController ..> KendaraanDao : memakai
+    KendaraanDaoMemori ..|> KendaraanDao : implements
+    KendaraanDaoMemori ..> Kendaraan : menyimpan

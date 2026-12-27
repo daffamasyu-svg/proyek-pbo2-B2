@@ -1,0 +1,3 @@
+package id.ac.uniska.pbo2.sirental.util;
+import java.io.IOException;import java.nio.charset.StandardCharsets;import java.nio.file.*;import javax.swing.table.TableModel;import java.util.*;
+public final class EksporCsv{private EksporCsv(){}public static void tulis(TableModel m,Path f)throws IOException{List<String>l=new ArrayList<>();for(int r=-1;r<m.getRowCount();r++){List<String>x=new ArrayList<>();for(int c=0;c<m.getColumnCount();c++){String s=r<0?m.getColumnName(c):Objects.toString(m.getValueAt(r,c),"");x.add(s.contains(";")||s.contains("\"")||s.contains("\n")?"\""+s.replace("\"","\"\"")+"\"":s);}l.add(String.join(";",x));}Files.writeString(f,"\uFEFF"+String.join("\r\n",l)+"\r\n",StandardCharsets.UTF_8);}}

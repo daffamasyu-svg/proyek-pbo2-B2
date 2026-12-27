@@ -1,0 +1,3 @@
+package id.ac.uniska.pbo2.sirental.view;
+import id.ac.uniska.pbo2.sirental.model.Pelanggan;import javax.swing.*;import java.awt.*;
+public class PilihanPelangganRenderer extends DefaultListCellRenderer{public Component getListCellRendererComponent(JList<?>l,Object v,int i,boolean s,boolean f){super.getListCellRendererComponent(l,v,i,s,f);if(v instanceof Pelanggan p)setText(p.nama()+" ("+p.nik()+")");return this;}}

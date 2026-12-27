@@ -1,0 +1,9 @@
+package id.ac.uniska.pbo2.sirental.controller;
+import id.ac.uniska.pbo2.sirental.dao.*;import id.ac.uniska.pbo2.sirental.model.*;import id.ac.uniska.pbo2.sirental.service.*;import id.ac.uniska.pbo2.sirental.view.PanelTransaksi;import java.time.LocalDate;import java.util.List;
+public class TransaksiController{
+ private final TransaksiService service;private final PelangganDao pelanggan;private final KendaraanDao kendaraan;private final LaporanRentalDao laporan;private final PanelTransaksi view;
+ public TransaksiController(TransaksiService s,PelangganDao p,KendaraanDao k,LaporanRentalDao l,PanelTransaksi v){service=s;pelanggan=p;kendaraan=k;laporan=l;view=v;view.sewaButton().addActionListener(e->sewa());view.kembaliButton().addActionListener(e->kembali());muat();}
+ private void muat(){view.pilihan(pelanggan.semua(),kendaraan.semua().stream().filter(k->Kendaraan.STATUS_TERSEDIA.equals(k.status())).toList());view.data(laporan.transaksiAktif());}
+ private void sewa(){try{Pelanggan p=(Pelanggan)view.pelangganCombo().getSelectedItem();Kendaraan k=(Kendaraan)view.kendaraanCombo().getSelectedItem();if(p==null||k==null)throw new IllegalArgumentException("Pilih pelanggan dan kendaraan.");int lama=Integer.parseInt(view.lama());var t=service.sewa(p.nik(),k.platNomor(),1,LocalDate.parse(view.tanggal()),lama);muat();view.pesan("Transaksi #"+t.id()+" berhasil. Total biaya Rp"+String.format("%,.0f",t.totalBiaya()));}catch(Exception e){view.error(e.getMessage()==null?"Data transaksi tidak valid.":e.getMessage());}}
+ private void kembali(){try{int id=Integer.parseInt(view.idKembali());double d=service.kembalikan(id,LocalDate.parse(view.tanggalKembali()));muat();view.pesan("Pengembalian berhasil. Denda: Rp"+String.format("%,.0f",d));}catch(Exception e){view.error(e.getMessage()==null?"Data pengembalian tidak valid.":e.getMessage());}}
+}

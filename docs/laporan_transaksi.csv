@@ -1,0 +1,4 @@
+﻿ID;NIK;Pelanggan;Plat;Kendaraan;Tanggal Sewa;Lama (hari);Total;Kembali;Denda
+4;6371010404040004;Rina Amelia;DA 7890 JK;Daihatsu Xenia;2026-12-27;2;Rp600.000;-;Rp0
+3;6371010505050005;Fajar Ramadhan;DA 4567 UK;BMW M3;2026-12-27;2;Rp1.600.000;-;Rp0
+2;6378967487293765;Abas;DA 1234 AB;Toyota Avanza;2026-12-27;1;Rp350.000;2026-12-27;Rp0

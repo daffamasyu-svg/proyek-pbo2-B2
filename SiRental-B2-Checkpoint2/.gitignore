@@ -1,6 +1,0 @@
-target/
-*.class
-.idea/
-nbproject/private/
-.vscode/
-.DS_Store

@@ -3,10 +3,12 @@
 Aplikasi desktop Java Swing untuk pengelolaan master kendaraan dan pelanggan. Tahap P12 menghubungkan kedua master ke MySQL melalui JDBC dan `PreparedStatement`.
 
 ## Anggota kelompok
-- Daffa Masyu Abas (2410010481) - Ketua
-- Febriawan Rezky (2410010589)
-- Adib Baraa Taufani (2410010071)
-- Randy Firmansyah (2410010268)
+| Nama | NPM | Peran |
+|---|---|---|
+| Daffa Masyu Abas | 2410010481 | Ketua kelompok |
+| Febriawan Rezky | 2410010589 | Anggota |
+| Adib Baraa Taufani | 2410010071 | Anggota |
+| Randy Firmansyah | 2410010268 | Anggota |
 
 ## Teknologi
 - JDK 21
